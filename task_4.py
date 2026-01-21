@@ -8,45 +8,39 @@ class EmployeeSalary:
         self.email = email
 
     @classmethod
-    def get_hours(cls, rest_days):
-        if rest_days is None:
-            return None
-        return (7 - rest_days) * 8
+    def get_hours(cls, name, rest_days, email=None):
+        hours = (7 - rest_days) * 8
+        return cls(name, hours, rest_days, email)
     
     @classmethod
-    def get_email(cls, name):
-        if name is None:
-            return None
-        return f"{name}@email.com"
+    def get_email(cls, name, hours=None, rest_days=None):
+        email = f"{name}@email.com"
+        return cls(name, hours, rest_days, email)
     
     @classmethod
     def set_hourly_payment(cls, payment):
         cls.hourly_payment = payment
 
     def salary(self):
-        if self.hours is None and self.rest_days is not None:
-            hours = self.get_hours(self.rest_days)
-        else:
-            hours = self.hours
-            
-       
-        if self.email is None and self.name is not None:
-            self.email = self.get_email(self.name)
-            
-        if hours is None:
+        if self.hours is None:
             return None
-            
-        return hours * self.hourly_payment
-# Создаем сотрудника без часов и email
-emp = EmployeeSalary("Иван", rest_days=2)
+        return self.hours * self.hourly_payment
+    
+# Создаем объекты с помощью альтернативных конструкторов
+emp1 = EmployeeSalary.get_hours("Иван", rest_days=2, email="ivan@company.com")
+print(f"Иван: часы = {emp1.hours}, зарплата = {emp1.salary()}")
+# Вывод: Иван: часы = 40, зарплата = 16000
 
-# Вызываем методы класса напрямую
-print(EmployeeSalary.get_hours(2))  # 40
-print(EmployeeSalary.get_email("Иван"))  # Иван@email.com
+emp2 = EmployeeSalary.get_email("Мария", hours=35, rest_days=1)
+print(f"Мария: email = {emp2.email}, зарплата = {emp2.salary()}")
+# Вывод: Мария: email = Мария@email.com, зарплата = 14000
 
-# Меняем почасовую ставку через метод класса
+# Обычный конструктор
+emp3 = EmployeeSalary("Петр", hours=40, rest_days=2, email="petr@company.com")
+print(f"Петр: зарплата = {emp3.salary()}")
+# Вывод: Петр: зарплата = 16000
+
+# Меняем почасовую оплату
 EmployeeSalary.set_hourly_payment(500)
-
-# Расчет зарплаты через метод экземпляра
-print(emp.salary())  # 40 * 500 = 20000
-print(emp.email)  # Иван@email.com
+print(f"Иван после повышения: зарплата = {emp1.salary()}")
+# Вывод: Иван после повышения: зарплата = 20000
