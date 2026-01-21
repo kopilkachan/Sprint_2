@@ -25,22 +25,3 @@ class EmployeeSalary:
         if self.hours is None:
             return None
         return self.hours * self.hourly_payment
-    
-# Создаем объекты с помощью альтернативных конструкторов
-emp1 = EmployeeSalary.get_hours("Иван", rest_days=2, email="ivan@company.com")
-print(f"Иван: часы = {emp1.hours}, зарплата = {emp1.salary()}")
-# Вывод: Иван: часы = 40, зарплата = 16000
-
-emp2 = EmployeeSalary.get_email("Мария", hours=35, rest_days=1)
-print(f"Мария: email = {emp2.email}, зарплата = {emp2.salary()}")
-# Вывод: Мария: email = Мария@email.com, зарплата = 14000
-
-# Обычный конструктор
-emp3 = EmployeeSalary("Петр", hours=40, rest_days=2, email="petr@company.com")
-print(f"Петр: зарплата = {emp3.salary()}")
-# Вывод: Петр: зарплата = 16000
-
-# Меняем почасовую оплату
-EmployeeSalary.set_hourly_payment(500)
-print(f"Иван после повышения: зарплата = {emp1.salary()}")
-# Вывод: Иван после повышения: зарплата = 20000
